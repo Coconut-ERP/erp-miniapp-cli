@@ -1,4 +1,5 @@
-import type { UserDto } from "erp-sdk";
+import { ErpApiError, type UserDto } from "erp-sdk";
+import { unauthorized } from "@/lib/api/errors";
 import { getErp } from "@/lib/erp/app";
 
 interface CachedSession {
@@ -26,7 +27,18 @@ export async function resolveUser(initData: string): Promise<UserDto> {
   if (cached && cached.expiresAt > Date.now()) return cached.user;
 
   const { app } = await getErp();
-  const { user, expiresIn } = await app.session(initData);
+  let session;
+  try {
+    session = await app.session(initData);
+  } catch (error) {
+    // The ERP rejected this initData (expired, wrong app or workspace) → 401, so the
+    // client asks the host for a fresh one and retries.
+    if (error instanceof ErpApiError && [400, 401, 403].includes(error.status)) {
+      throw unauthorized(error.message);
+    }
+    throw error;
+  }
+  const { user, expiresIn } = session;
   prune();
   sessions.set(initData, {
     user,

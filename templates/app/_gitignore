@@ -5,12 +5,10 @@ node_modules/
 .yarn/
 .pnpm-store/
 
-# lockfiles
+# other package managers' lockfiles (bun.lock is committed: Railpack installs from it)
 yarn.lock
 package-lock.json
 pnpm-lock.yaml
-bun.lock
-bun.lockb
 npm-shrinkwrap.json
 
 # testing

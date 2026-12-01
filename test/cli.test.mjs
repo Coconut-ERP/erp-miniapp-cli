@@ -25,6 +25,9 @@ function project() {
   put(".env.local", "ERP_API_KEY=secret");
   put(".env.local.example", "ERP_API_KEY=erp_sk_...");
   put("bun.lock", "lock");
+  put("public/logo.webp", "RIFF");
+  for (const lock of ["package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock"]) put(lock, "{}");
+  for (const tool of [".cursor/mcp.json", ".codex/config.toml", ".vscode/settings.json", ".mcp.json"]) put(tool, "{}");
   put("node_modules/dep/index.js", "x");
   put(".next/cache", "x");
   put(".agents/skills/s/SKILL.md", "x");
@@ -32,10 +35,12 @@ function project() {
   return dir;
 }
 
-test("deploy file list drops secrets, deps, build output and agent folders", () => {
+test("deploy file list drops secrets, deps, build output, agent folders and non-bun lockfiles but keeps bun.lock", () => {
   assert.deepEqual(listFiles(project()), [
     ".env.local.example",
+    "bun.lock",
     "package.json",
+    "public/logo.webp",
     "schema.json",
     "src/a.ts",
     "src/blob.bin",
@@ -49,6 +54,12 @@ test("zip writes a named archive without secrets and keeps schema.json", () => {
   assert.match(out, /artifacts\/demo-v1\.2\.3-\d{8}\.zip$/);
   const names = Object.keys(unzipSync(readFileSync(out)));
   assert.ok(names.includes("schema.json"));
+  assert.ok(names.includes("bun.lock"), "Railpack needs the lockfile");
+  assert.ok(names.includes("public/logo.webp"), "the app serves /logo.webp, which the ERP shows");
+  for (const gone of ["package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock", ".mcp.json"]) {
+    assert.ok(!names.includes(gone), gone);
+  }
+  assert.ok(!names.some((n) => /^\.(cursor|codex|vscode)\//.test(n)));
   assert.ok(!names.some((n) => n.startsWith(".env.local") && !n.endsWith(".example")));
   assert.ok(!names.some((n) => n.includes("node_modules")));
 });
@@ -65,6 +76,8 @@ test("pack lists files, skips binaries, and out-fences embedded code blocks", ()
   assert.match(markdown, /````md\n```ts\ncode\n```\n````/);
   assert.match(markdown, /- src\/blob\.bin \(binary\)/);
   assert.doesNotMatch(markdown, /secret/);
+  assert.doesNotMatch(markdown, /## bun\.lock/);
+  assert.match(markdown, /- bun\.lock \(lockfile\)/);
 });
 
 test("template copy fills placeholders and renames _gitignore", () => {

@@ -1,4 +1,4 @@
-import { appUrl, readInitDataFromLocation, requestInitData } from "./init-data";
+import { readInitDataFromLocation, requestInitData } from "./init-data";
 
 export class ApiError extends Error {
   constructor(
@@ -47,7 +47,7 @@ function ensureInitData(forceRefresh = false): Promise<string | null> {
 }
 
 function send(path: string, init: RequestInit, token: string | null): Promise<Response> {
-  return fetch(appUrl(path), {
+  return fetch(path, {
     ...init,
     headers: {
       "Content-Type": "application/json",

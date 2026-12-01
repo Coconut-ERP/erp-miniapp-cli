@@ -17,7 +17,7 @@ Requires Node ≥ 20, [Bun](https://bun.sh), git, and network access (package in
 | Command | What it does |
 | --- | --- |
 | `erp-miniapp init [name] [--layout l] [--skip-install]` | Next.js + Bun, app shell `sidebar` (default) / `sidebar-header` / `topnav` / `blank` (asked if omitted), latest `erp-sdk` and `@erp/miniapp-ui`, Oxlint + Oxfmt + `@shadcn/lint`, `bun test`, starter pages, `AGENTS.md`, skills, OpenWiki for agents |
-| `erp-miniapp zip [-o file] [--no-check]` | Runs `bun run check`, then zips the source for ERP deploy → `artifacts/<name>-v<version>-<date>.zip` (leaves out `node_modules`, `.next`, `.git`, `.env*`, lockfiles, `.agents`, `.claude`, `.marketplace`) |
+| `erp-miniapp zip [-o file] [--no-check]` | Runs `bun run check`, then zips the source for ERP deploy → `artifacts/<name>-v<version>-<date>.zip` (leaves out `node_modules`, `.next`, `.git`, `artifacts`, `certificates`, `.agents`, `.claude`, `.cursor`, `.codex`, `.vscode`, `.marketplace`, `.mcp.json`, `.env*` except `*.example`, and npm/yarn/pnpm lockfiles; keeps `bun.lock` — Railpack installs with it) |
 | `erp-miniapp marketplace init [--api url]` | Asks for the publisher email + password, verifies the login, saves `.marketplace/config.json` (`apiUrl`, `email`; no password or token) |
 | `erp-miniapp marketplace publish [--no-check]` | Runs `zip`, asks for the password again, uploads to the marketplace (`name`, `displayName`, `version` from `package.json`, description from `README.md`), then waits for the build and prints the log if it fails |
 | `erp-miniapp update` | Checks the latest GitHub Release and reinstalls the CLI globally (bun if installed with bun, else npm); does nothing if already current |

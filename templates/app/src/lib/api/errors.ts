@@ -27,7 +27,10 @@ function describe(error: unknown): { status: number; message: string } {
   }
 
   if (error instanceof ErpApiError) {
-    return { status: error.status, message: error.message };
+    // A 401/403 here is the app's own API key, not the user's initData (resolveUser turns
+    // those into HttpError 401) — answering 401 would make the client refresh initData for nothing.
+    const status = error.status === 401 || error.status === 403 ? 502 : error.status;
+    return { status, message: error.message };
   }
 
   return {

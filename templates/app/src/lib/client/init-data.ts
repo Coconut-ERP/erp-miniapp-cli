@@ -2,23 +2,6 @@ const URL_PARAM = "erpInitData";
 const INIT_DATA_MESSAGE = "erp-miniapp:init-data";
 const REQUEST_MESSAGE = "erp-miniapp:request-init-data";
 
-/**
- * Mount prefix the browser sees. Behind ERP Traefik that is `/apps/<slug>-<id>/`;
- * the proxy strips it before Next sees the request. Nested client routes must
- * not be part of the base — only the mount does.
- * Local `next dev` has no `/apps/…` prefix → `/`.
- */
-export function appBase(): string {
-  if (typeof window === "undefined") return "/";
-  const match = window.location.pathname.match(/^(\/apps\/[^/]+)/);
-  if (!match) return "/";
-  return `${match[1]}/`;
-}
-
-export function appUrl(path: string): string {
-  return `${appBase()}${path.replace(/^\//, "")}`;
-}
-
 /** Reads the signed string the host put in the URL when it opened the frame. */
 export function readInitDataFromLocation(): string | null {
   if (typeof window === "undefined") return null;

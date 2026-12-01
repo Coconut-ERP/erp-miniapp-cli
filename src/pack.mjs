@@ -13,6 +13,11 @@ export function render(cwd) {
   const files = [];
   const skipped = [];
   for (const rel of listFiles(cwd)) {
+    // zip keeps bun.lock for Railpack; it is only noise for an LLM.
+    if (/(^|\/)bun\.lockb?$/.test(rel)) {
+      skipped.push(`${rel} (lockfile)`);
+      continue;
+    }
     const path = join(cwd, rel);
     if (statSync(path).size > MAX_BYTES) {
       skipped.push(`${rel} (too large)`);

@@ -10,9 +10,14 @@ const SKIP_DIRS = new Set([
   "certificates",
   ".agents",
   ".claude",
+  ".cursor",
+  ".codex",
+  ".vscode",
   ".marketplace",
 ]);
-const SKIP_FILE = /^(\.env(\..*)?|bun\.lockb?|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|\.DS_Store|Thumbs\.db|.*\.tsbuildinfo|next-env\.d\.ts)$/;
+// bun.lock ships on purpose (Railpack installs with the lockfile's package manager);
+// a stray npm/yarn/pnpm lockfile would make Railpack pick the wrong one.
+const SKIP_FILE = /^(\.env(\..*)?|\.mcp\.json|package-lock\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock|\.DS_Store|Thumbs\.db|.*\.tsbuildinfo|next-env\.d\.ts)$/;
 // .env.example / .env.local.example are templates, not secrets.
 const isSecret = (name) => /^\.env/.test(name) && !name.endsWith(".example");
 

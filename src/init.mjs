@@ -21,9 +21,9 @@ export const LAYOUTS = ["sidebar", "sidebar-header", "topnav", "blank"];
 
 // Used only when the GitHub API is unreachable (rate limit, offline).
 const FALLBACK = {
-  "Coconut-ERP/erp-sdk": "https://github.com/Coconut-ERP/erp-sdk/releases/download/v0.5.9/erp-sdk.tgz",
+  "Coconut-ERP/erp-sdk": "https://github.com/Coconut-ERP/erp-sdk/releases/download/v0.6.0/erp-sdk.tgz",
   "Coconut-ERP/erp-miniapp-ui":
-    "https://github.com/Coconut-ERP/erp-miniapp-ui/releases/download/v0.10.1/erp-miniapp-ui-0.10.1.tgz",
+    "https://github.com/Coconut-ERP/erp-miniapp-ui/releases/download/v0.10.4/erp-miniapp-ui-0.10.4.tgz",
 };
 
 // No version ranges on purpose: `bun add <name>` resolves the latest release of everything.

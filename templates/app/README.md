@@ -104,7 +104,7 @@ Navigation: `SIDEBAR_ITEMS` in `src/components/app-shell.tsx` (sidebar layouts) 
 erp-miniapp zip     # artifacts/<name>-v<version>-<yyyymmdd>.zip
 ```
 
-Upload the zip to the ERP (`erp-miniapp` skill → *deploy*). The archive leaves out `node_modules`, `.next`, `.git`, `.env*`, lockfiles and agent folders; it keeps `schema.json`.
+Upload the zip to the ERP (`erp-miniapp` skill → *deploy*). The archive leaves out `node_modules`, `.next`, `.git`, `artifacts`, `certificates`, the agent folders (`.agents`, `.claude`, `.cursor`, `.codex`, `.vscode`, `.marketplace`), `.mcp.json`, `.env*` except `*.example`, and npm/yarn/pnpm lockfiles; it keeps `schema.json`, `public/logo.webp` and `bun.lock` (the ERP build installs with it).
 
 ## Rules
 
